@@ -14,7 +14,7 @@ abstract class AbstractData implements Data {
 	/**
 	 * @param Widget $widget
 	 */
-	public function __construct(Widget $widget = null) {
+	public function __construct(?Widget $widget = null) {
 		$this->widget = $widget;
 	}
 

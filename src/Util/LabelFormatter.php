@@ -26,7 +26,7 @@ class LabelFormatter {
 	 * @param array $fields
 	 * @param boolean $htmlOutput
 	 */
-	public function __construct($format = null, array $fields = null, $htmlOutput = false) {
+	public function __construct($format = null, ?array $fields = null, $htmlOutput = false) {
 		$this->setFormat($format);
 		$this->setFields((array) $fields);
 		$this->setHTMLOutput($htmlOutput);

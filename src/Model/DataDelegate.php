@@ -12,7 +12,7 @@ abstract class DataDelegate implements Data {
 	/**
 	 * @param Data $delegate
 	 */
-	protected function __construct(Data $delegate = null) {
+	protected function __construct(?Data $delegate = null) {
 		$this->delegate = $delegate;
 	}
 

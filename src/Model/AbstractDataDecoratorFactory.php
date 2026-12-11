@@ -38,7 +38,7 @@ abstract class AbstractDataDecoratorFactory implements DataFactory {
 	/**
 	 * @see \Hofff\Contao\Selectri\Model\DataFactory::createData()
 	 */
-	public function createData(Widget $widget = null) {
+	public function createData(?Widget $widget = null) {
 		$decoratedData = $this->getDecoratedDataFactory()->createData($widget);
 		return $this->createDecorator($decoratedData);
 	}

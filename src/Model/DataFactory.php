@@ -17,6 +17,6 @@ interface DataFactory {
 	 * @param Widget $widget The widget the created data instance will belong to
 	 * @return Data A new data instance
 	 */
-	public function createData(Widget $widget = null);
+	public function createData(?Widget $widget = null);
 
 }

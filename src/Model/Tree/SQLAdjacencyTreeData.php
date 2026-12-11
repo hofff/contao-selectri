@@ -249,7 +249,7 @@ class SQLAdjacencyTreeData extends AbstractData {
 	 * @param array<string, array<string, string>> $children
 	 * @return array<string>
 	 */
-	protected function filterKeys(array $keys, array &$children = null) {
+	protected function filterKeys(array $keys, ?array &$children = null) {
 		$nodes = array();
 		foreach($this->fetchTreeNodes($keys) as $key => $node) {
 			if($node['_isSelectable']) {
@@ -383,7 +383,7 @@ EOT;
 	 * @param integer $limit
 	 * @return array<string, array>
 	 */
-	protected function fetchTreeNodes(array $keys = null, $children = false, $order = false, $limit = PHP_INT_MAX) {
+	protected function fetchTreeNodes(?array $keys = null, $children = false, $order = false, $limit = PHP_INT_MAX) {
 		if(!$keys) {
 			return array();
 		}

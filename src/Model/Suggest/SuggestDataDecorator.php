@@ -16,7 +16,7 @@ class SuggestDataDecorator extends DataDelegate {
 	 * @param Data $delegate
 	 * @param array $suggestions
 	 */
-	public function __construct(Data $delegate, array $suggestions = null) {
+	public function __construct(Data $delegate, ?array $suggestions = null) {
 		parent::__construct($delegate);
 		$this->suggestions = (array) $suggestions;
 	}

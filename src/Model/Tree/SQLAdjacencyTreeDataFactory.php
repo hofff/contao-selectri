@@ -55,7 +55,7 @@ class SQLAdjacencyTreeDataFactory implements DataFactory {
 	/**
 	 * @see \Hofff\Contao\Selectri\Model\DataFactory::createData()
 	 */
-	public function createData(Widget $widget = null) {
+	public function createData(?Widget $widget = null) {
 		if(!$widget) {
 			throw new SelectriException('Selectri widget is required to create a SQLAdjacencyTreeData');
 		}
