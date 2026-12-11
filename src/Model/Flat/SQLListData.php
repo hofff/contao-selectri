@@ -73,7 +73,7 @@ class SQLListData extends AbstractData {
 			$this->cfg->getSelectableExpr('AND')
 		);
 		$sql = sprintf($sql, $condition);
-		$result = $this->db->prepare($sql)->execute(array_values($keys));
+		$result = $this->db->prepare($sql)->execute(...array_values($keys));
 
 		$nodes = array();
 		while($result->next()) {
@@ -149,7 +149,7 @@ class SQLListData extends AbstractData {
 			$params[] = array_fill(0, $columnCnt, $word);
 		}
 		$params = call_user_func_array('array_merge', $params);
-		$keys = $this->db->prepare($sql)->limit($limit, $offset)->execute($params)->fetchEach('_key');
+		$keys = $this->db->prepare($sql)->limit($limit, $offset)->execute(...$params)->fetchEach('_key');
 
 		return $this->getNodes($keys);
 	}
