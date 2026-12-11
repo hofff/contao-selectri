@@ -164,7 +164,7 @@ class Widget extends BaseWidget {
 		switch ($key) {
 			case 'value':
 				// convert previous values stored as an array
-				$value = deserialize($value);
+				$value = \Contao\StringUtil::deserialize($value);
 				if(!is_array($value)) {
 					$value = $this->findInSet ? explode(',', $value) : (array) $value;
 				}

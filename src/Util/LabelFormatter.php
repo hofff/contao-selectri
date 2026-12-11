@@ -95,7 +95,7 @@ class LabelFormatter {
 			$field = $data[$field];
 		}
 		$label = vsprintf($this->getFormat(), $fields);
-		return $this->isHTMLOutput() ? $label : specialchars($label);
+		return $this->isHTMLOutput() ? $label : \Contao\StringUtil::specialchars($label);
 	}
 
 }

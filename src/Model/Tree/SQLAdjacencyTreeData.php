@@ -230,7 +230,7 @@ class SQLAdjacencyTreeData extends AbstractData {
 			$params[] = array_fill(0, $columnCnt, $word);
 		}
 		$params = call_user_func_array('array_merge', $params);
-		$keys = $this->db->prepare($sql)->limit($limit, $offset)->execute(...$params)->fetchEach('_key');
+		$keys = $this->db->prepare($sql)->limit($limit, $offset)->execute(...array_values($params))->fetchEach('_key');
 
 		return $this->getNodes($keys);
 	}
@@ -392,7 +392,7 @@ EOT;
 		$query = sprintf($this->buildTreeNodeQuery(), $refColumn, SQLUtil::generateWildcards($keys));
 		$order && $query .= PHP_EOL . $this->cfg->getOrderByExpr('ORDER BY');
 
-		$result = $this->db->prepare($query)->limit($limit)->execute(...$keys);
+		$result = $this->db->prepare($query)->limit($limit)->execute(...array_values($keys));
 
 		$nodes = array();
 		while($result->next()) {
@@ -569,7 +569,7 @@ EOT;
 			$this->cfg->getKeyColumn()
 		);
 		while($qids) {
-			$nodes = $this->db->prepare(sprintf($query, SQLUtil::generateWildcards($qids)))->execute(...$qids);
+			$nodes = $this->db->prepare(sprintf($query, SQLUtil::generateWildcards($qids)))->execute(...array_values($qids));
 			$qids = array();
 			while($nodes->next()) {
 				$id = strval($nodes->pid);
