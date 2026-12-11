@@ -10,6 +10,7 @@ use Hofff\Contao\Selectri\Model\Data;
 use Hofff\Contao\Selectri\Model\DataFactory;
 use Hofff\Contao\Selectri\Model\Node;
 use Hofff\Contao\Selectri\Util\ContaoUtil;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
 /**
  * @author Oliver Hoff <oliver@hofff.com>
@@ -891,7 +892,7 @@ class Widget extends BaseWidget {
 			return [];
 		}
 
-		$unfolded = (array) $this->Session->get($this->getSessionKey());
+		$unfolded = (array) $this->getSession()->get($this->getSessionKey());
 		$unfolded = array_keys($unfolded);
 		$unfolded = array_map('strval', $unfolded);
 
@@ -911,7 +912,14 @@ class Widget extends BaseWidget {
 		$unfolded = array_map('strval', $unfolded);
 		$unfolded = array_flip($unfolded);
 
-		$this->Session->set($this->getSessionKey(), $unfolded);
+		$this->getSession()->set($this->getSessionKey(), $unfolded);
+	}
+
+	/**
+	 * The legacy Contao Session class was removed in Contao 5.
+	 */
+	protected function getSession(): SessionInterface {
+		return System::getContainer()->get('request_stack')->getSession();
 	}
 
 	/**

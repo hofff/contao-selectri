@@ -1,59 +1,60 @@
 {
-	"name": "hofff/contao-selectri",
-	"description": "A selection widget for large structured option sets.",
-	"keywords": [
-		"widget",
-		"select",
-		"tree",
-		"contao"
-	],
-	"type": "contao-module",
-	"homepage": "https://hofff.com/",
-	"license": "LGPL-3.0-or-later",
-	"authors": [
-		{
-			"name": "Nicky Hoff",
-			"email": "nick@hofff.com",
-			"homepage": "https://www.hofff.com/",
-			"role": "Maintainer"
-    		},
-		{
-			"name": "Oliver Hoff",
-			"email": "oliver@hofff.com",
-			"homepage": "https://www.hofff.com/",
-			"role": "Developer"
-		}
-	],
-	"support" : {
-		"email": "info@hofff.com",
-		"issues": "https://github.com/hofff/contao-selectri/issues",
-		"source": "https://github.com/hofff/contao-selectri"
-	},
-	"config": {
-		"preferred-install": "dist"
-	},
-	"require": {
-		"php": "^7.1 || ^8.0",
-		"contao/core-bundle": "^4.9",
-		"contao-community-alliance/composer-plugin": "^2.4.3 || ^3.0"
-	},
-	"replace": {
-		"backboneit/contao-selectri": "self.version",
-		"contao-legacy/backboneit_selectri": "self.version"
-	},
-	"autoload": {
-		"psr-4": {
-			"Hofff\\Contao\\Selectri\\": "src/"
-		}
-	},
-	"extra": {
-		"branch-alias": {
-			"dev-master": "4.0.x-dev"
-		},
-		"contao": {
-			"sources": {
-				"contao-module": "system/modules/hofff_selectri"
-			}
-		}
-	}
+    "name": "hofff/contao-selectri",
+    "description": "A selection widget for large structured option sets.",
+    "keywords": [
+        "widget",
+        "select",
+        "tree",
+        "contao"
+    ],
+    "type": "contao-bundle",
+    "homepage": "https://hofff.com/",
+    "license": "LGPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Nicky Hoff",
+            "email": "nick@hofff.com",
+            "homepage": "https://www.hofff.com/",
+            "role": "Maintainer"
+        },
+        {
+            "name": "Oliver Hoff",
+            "email": "oliver@hofff.com",
+            "homepage": "https://www.hofff.com/",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "email": "info@hofff.com",
+        "issues": "https://github.com/hofff/contao-selectri/issues",
+        "source": "https://github.com/hofff/contao-selectri"
+    },
+    "config": {
+        "allow-plugins": {
+            "contao/manager-plugin": true,
+            "contao-components/installer": false
+        }
+    },
+    "require": {
+        "php": "^8.1",
+        "contao/core-bundle": "^5.3"
+    },
+    "replace": {
+        "backboneit/contao-selectri": "self.version",
+        "contao-legacy/backboneit_selectri": "self.version"
+    },
+    "autoload": {
+        "psr-4": {
+            "Hofff\\Contao\\Selectri\\": "src/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-feature/contao5.3": "5.0.x-dev"
+        },
+        "contao-manager-plugin": "Hofff\\Contao\\Selectri\\ContaoManager\\Plugin"
+    },
+    "require-dev": {
+        "contao/manager-plugin": "^2.1"
+    }
 }
