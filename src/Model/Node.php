@@ -2,77 +2,79 @@
 
 namespace Hofff\Contao\Selectri\Model;
 
-interface Node {
+use Iterator;
 
-	/**
-	 * @return string
-	 */
-	public function getKey();
+interface Node
+{
+    /**
+     * @return string
+     */
+    public function getKey();
 
-	/**
-	 * @return array
-	 */
-	public function getData();
+    /**
+     * @return array
+     */
+    public function getData();
 
-	/**
-	 * @return string
-	 */
-	public function getLabel();
+    /**
+     * @return string
+     */
+    public function getLabel();
 
-	/**
-	 * @return string
-	 */
-	public function getContent();
+    /**
+     * @return string
+     */
+    public function getContent();
 
-	/**
-	 * @param string $key
-	 * @return string
-	 */
-	public function getAdditionalInputName($key);
+    /**
+     * @param string $key
+     *
+     * @return string
+     */
+    public function getAdditionalInputName($key);
 
-	/**
-	 * @return string
-	 */
-	public function getIcon();
+    /**
+     * @return string
+     */
+    public function getIcon();
 
-	/**
-	 * @return boolean
-	 */
-	public function isSelectable();
+    /**
+     * @return boolean
+     */
+    public function isSelectable();
 
-	/**
-	 * @return boolean
-	 */
-	public function hasPath();
+    /**
+     * @return boolean
+     */
+    public function hasPath();
 
-	/**
-	 * @return \Iterator<Node>
-	 */
-	public function getPathIterator();
+    /**
+     * @return Iterator<Node>
+     */
+    public function getPathIterator();
 
-	/**
-	 * @return boolean
-	 */
-	public function hasItems();
+    /**
+     * @return boolean
+     */
+    public function hasItems();
 
-	/**
-	 * @return \Iterator<Node>
-	 */
-	public function getItemIterator();
+    /**
+     * @return Iterator<Node>
+     */
+    public function getItemIterator();
 
-	/**
-	 * @return boolean
-	 */
-	public function hasSelectableDescendants();
+    /**
+     * @return boolean
+     */
+    public function hasSelectableDescendants();
 
-	/**
-	 * @return boolean
-	 */
-	public function isOpen();
+    /**
+     * @return boolean
+     */
+    public function isOpen();
 
-	/**
-	 * @return \Iterator<Node>
-	 */
-	public function getChildrenIterator();
-
+    /**
+     * @return Iterator<Node>
+     */
+    public function getChildrenIterator();
 }
