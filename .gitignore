@@ -7,3 +7,8 @@
 !/publish/
 !/test/
 !/src/
+!.phpcq.yaml.dist
+!phpcs.xml.dist
+!psalm.xml
+!/.composer-require-checker.json
+/src/.installed/
