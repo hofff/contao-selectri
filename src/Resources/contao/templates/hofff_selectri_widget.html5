@@ -15,6 +15,9 @@ $options = array_merge($options, $this->getJSOptions());
     data-hofff-selectri-options="<?= \Contao\StringUtil::specialchars(json_encode($options)) ?>"
 >
 
+  <?php // Contao 5 only validates a widget if its input name is part of the request. This marker keeps the widget in the request when the last selection was removed. ?>
+  <input type="hidden" name="<?= $this->getInputName() ?>" value="">
+
   <?php $selectedNodes = $this->getSelectedNodes(); ?>
   <div class="hofff-selectri-selection<?php if($selectedNodes) echo ' hofff-selectri-has-selection'; ?>">
     <?php $this->insert('hofff_selectri_node_list', [
