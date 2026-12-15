@@ -12,3 +12,5 @@
 !psalm.xml
 !/.composer-require-checker.json
 /src/.installed/
+!/tests/
+!phpunit.xml.dist

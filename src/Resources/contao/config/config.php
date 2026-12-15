@@ -1,8 +1,9 @@
 <?php
 
 use Contao\System;
+use Hofff\Contao\Selectri\Widget;
 
-$GLOBALS['BE_FFL']['selectri'] = 'Hofff\\Contao\\Selectri\\Widget';
+$GLOBALS['BE_FFL']['selectri'] = Widget::class;
 
 // TL_MODE does not exist anymore; assets are only needed in the back end
 $request = System::getContainer()->get('request_stack')->getCurrentRequest();
