@@ -12,8 +12,11 @@ $options = array_merge($options, $this->getJSOptions());
 
 <fieldset id="<?= $this->id ?>"
     class="hofff-selectri-widget hofff-selectri-auto <?= $this->class ?>"
-    data-hofff-selectri-options="<?= specialchars(json_encode($options)) ?>"
+    data-hofff-selectri-options="<?= \Contao\StringUtil::specialchars(json_encode($options)) ?>"
 >
+
+  <?php // Contao 5 only validates a widget if its input name is part of the request. This marker keeps the widget in the request when the last selection was removed. ?>
+  <input type="hidden" name="<?= $this->getInputName() ?>" value="">
 
   <?php $selectedNodes = $this->getSelectedNodes(); ?>
   <div class="hofff-selectri-selection<?php if($selectedNodes) echo ' hofff-selectri-has-selection'; ?>">
@@ -38,8 +41,8 @@ $options = array_merge($options, $this->getJSOptions());
       <div class="hofff-selectri-toggle-content">
         <a href="#" class="hofff-selectri-handle"
             title="<?= $GLOBALS['TL_LANG']['hofff_selectri']['toggle_content_title'] ?>"
-            data-hofff-selectri-show="<?= specialchars($GLOBALS['TL_LANG']['hofff_selectri']['toggle_content_show']) ?>"
-            data-hofff-selectri-hide="<?= specialchars($GLOBALS['TL_LANG']['hofff_selectri']['toggle_content_hide']) ?>"
+            data-hofff-selectri-show="<?= \Contao\StringUtil::specialchars($GLOBALS['TL_LANG']['hofff_selectri']['toggle_content_show']) ?>"
+            data-hofff-selectri-hide="<?= \Contao\StringUtil::specialchars($GLOBALS['TL_LANG']['hofff_selectri']['toggle_content_hide']) ?>"
         ><?php echo $GLOBALS['TL_LANG']['hofff_selectri']['toggle_content_hide'] ?></a>
       </div>
     <?php endif; ?>

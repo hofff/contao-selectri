@@ -2,13 +2,13 @@
 
 namespace Hofff\Contao\Selectri\Model\Flat;
 
-class SQLListDataConfig {
+use Hofff\Contao\Selectri\Util\SQLDataConfigTrait;
 
-	use \Hofff\Contao\Selectri\Util\SQLDataConfigTrait;
+class SQLListDataConfig
+{
+    use SQLDataConfigTrait;
 
-	/**
-	 */
-	public function __construct() {
-	}
-
+    public function __construct()
+    {
+    }
 }
