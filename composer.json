@@ -37,10 +37,10 @@
     "symfony/http-kernel": "^6.4"
   },
   "require-dev": {
-    "phpunit/phpunit": "^10.5 || ^11.5",
     "contao/manager-plugin": "^2.1",
     "doctrine/coding-standard": "^9.0",
-    "phpcq/runner-bootstrap": "^1.0@dev"
+    "phpcq/runner-bootstrap": "^1.0@dev",
+    "phpunit/phpunit": "^10.5 || ^11.5"
   },
   "replace": {
     "backboneit/contao-selectri": "self.version",
